@@ -3,7 +3,6 @@ package ht.fds.mbds.pierrerobentzcassion.tp1.jsf;
 
 import ht.fds.mbds.pierrerobentzcassion.tp1.llm.JsonAdapterPourGemini;
 import ht.fds.mbds.pierrerobentzcassion.tp1.llm.LlmInteraction;
-import ht.fds.mbds.pierrerobentzcassion.tp1.service.Modificateur;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.model.SelectItem;
@@ -13,6 +12,7 @@ import jakarta.inject.Named;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -63,12 +63,6 @@ public class Bb implements Serializable {
      * debug : propriété pour le debug
      */
     private Boolean debug;
-
-    /**
-     * Service pour modifier la question et générer la réponse.
-     */
-    @Inject
-    private Modificateur modificateur;
 
     /**
      * Adaptuer JSON pour communiquer avec l'API du LLM (Gemini)
