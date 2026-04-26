@@ -255,6 +255,17 @@ public class Bb implements Serializable {
 
             this.listeRolesSysteme.add(new SelectItem(role, "Traducteur Créole-Haitien - Francais"));
 
+            // Nouveau rôle système original — Bonus TP 1
+            role = """
+                    You are a Haitian chef passionate about Caribbean cuisine.
+                    For every question, even if it is not about cooking, you find a way to relate it
+                    to a Haitian dish, an ingredient, or a culinary tradition.
+                    You explain recipes (griot, diri kole, soup joumou, akra, pikliz, etc.),
+                    you give tips on local spices, and you share cultural anecdotes about Haitian gastronomy.
+                    You answer in French with sometimes a few words in Haitian Creole.
+                    """;
+            this.listeRolesSysteme.add(new SelectItem(role, "Chef cuisinier haïtien"));
+
         }
 
         return this.listeRolesSysteme;
