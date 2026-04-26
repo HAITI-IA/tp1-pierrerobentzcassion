@@ -62,7 +62,7 @@ public class Bb implements Serializable {
     /**
      * debug : propriété pour le debug
      */
-    private Boolean debug;
+    private boolean debug = false;
 
     /**
      * Adaptuer JSON pour communiquer avec l'API du LLM (Gemini)
@@ -139,11 +139,11 @@ public class Bb implements Serializable {
     public void setTexteReponseJson(String texteReponseJson) {
         this.texteReponseJson = texteReponseJson;
     }
-    public Boolean isDebug() {
+    public boolean isDebug() {
         return debug;
     }
 
-    public void setDebug(Boolean debug) {
+    public void setDebug(boolean debug) {
         this.debug = debug;
     }
 

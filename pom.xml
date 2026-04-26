@@ -53,6 +53,7 @@
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
         <version>15.0.14</version>
+        <classifier>jakarta</classifier>
         <scope>compile</scope>
       </dependency>
       <dependency>
