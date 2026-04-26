@@ -1,6 +1,8 @@
 package ht.fds.mbds.pierrerobentzcassion.tp1.jsf;
 
 
+import ht.fds.mbds.pierrerobentzcassion.tp1.llm.JsonAdapterPourGemini;
+import ht.fds.mbds.pierrerobentzcassion.tp1.llm.LlmInteraction;
 import ht.fds.mbds.pierrerobentzcassion.tp1.service.Modificateur;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -52,11 +54,29 @@ public class Bb implements Serializable {
      */
     private StringBuilder conversation = new StringBuilder();
 
+    private String texteRequeteJson;
+
+    private  String texteReponseJson;
+
+
+    /**
+     * debug : propriété pour le debug
+     */
+    private Boolean debug;
+
     /**
      * Service pour modifier la question et générer la réponse.
      */
     @Inject
     private Modificateur modificateur;
+
+    /**
+     * Adaptuer JSON pour communiquer avec l'API du LLM (Gemini)
+     */
+
+    @Inject
+    private JsonAdapterPourGemini jsonAdapter;
+
 
     /**
      * Contexte JSF. Utilisé pour qu'un message d'erreur s'affiche dans le formulaire.
@@ -110,7 +130,32 @@ public class Bb implements Serializable {
     public void setConversation(String conversation) {
         this.conversation = new StringBuilder(conversation);
     }
+    public String getTexteRequeteJson() {
+        return texteRequeteJson;
+    }
 
+    public void setTexteRequeteJson(String texteRequeteJson) {
+        this.texteRequeteJson = texteRequeteJson;
+    }
+
+    public String getTexteReponseJson() {
+        return texteReponseJson;
+    }
+
+    public void setTexteReponseJson(String texteReponseJson) {
+        this.texteReponseJson = texteReponseJson;
+    }
+    public Boolean isDebug() {
+        return debug;
+    }
+
+    public void setDebug(Boolean debug) {
+        this.debug = debug;
+    }
+
+    public void toggleDebug() {
+        this.setDebug(!isDebug());
+    }
     /**
      * Envoie la question au serveur.
      * En attendant de l'envoyer à un LLM, le serveur fait un traitement quelconque, juste pour tester :
@@ -130,12 +175,25 @@ public class Bb implements Serializable {
 
         // Traite la question pour construire la réponse.
         String roleSystemePourModification = null;
-        if (this.conversation.isEmpty()) { // Si la conversation n'a pas encore commencé
-            roleSystemePourModification = this.roleSysteme; // Pour Modificateur.modifier()
+        if (this.conversation.isEmpty()) {
+            // Si la conversation n'a pas encore commencé
+            this.jsonAdapter.setSystemRole(this.roleSysteme); // Pour JsonAdapterPourGemini.envoyerRequete()
             // Invalide la liste pour changer le rôle système
             this.roleSystemeChangeable = false;
         }
-        this.reponse += this.modificateur.chiffrementCesar(this.question, this.roleSysteme);
+        // Appel au LLM
+        try {
+            LlmInteraction interaction = jsonAdapter.envoyerRequete(question);
+            this.reponse = interaction.reponseExtraite();
+            this.texteRequeteJson = interaction.questionJson();
+            this.texteReponseJson = interaction.reponseJson();
+        } catch (Exception e) {
+            FacesMessage message =
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                            "Problème de connexion avec l'API du LLM",
+                            "Problème de connexion avec l'API du LLM" + e.getMessage() + "\n" + Arrays.toString(e.getStackTrace()));
+            facesContext.addMessage(null, message);
+        }
 
         // La conversation contient l'historique des questions-réponses depuis le début.
         afficherConversation();
